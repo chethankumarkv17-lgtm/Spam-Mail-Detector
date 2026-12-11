@@ -17,7 +17,7 @@ To classify text messages as Spam or Ham using Natural Language Processing.
 
 ## Project Roadmap
 - [x] Day 1 - Environment setup
-- [ ] Day 2 - Dataset exploration
+- [x] Day 2 - Dataset exploration
 - [ ] Day 3 - Text preprocessing
 - [ ] Day 4 - TF-IDF feature extraction
 - [ ] Day 5 - Model training
