@@ -95,4 +95,4 @@ Created a `preprocess_message()` function that combines:
 
 ## Upcoming Work
 
-Day 4 will be postponed for tomarooww focus on converting cleaned text into numerical features using TF-IDF so that a Machine Learning model can process messages.
+Day 4 will be postponed for tomarooww focus on converting cleaned text into numerical features using TF-IDF so that a Machine Learning model can process messages because pk birthday held so .
