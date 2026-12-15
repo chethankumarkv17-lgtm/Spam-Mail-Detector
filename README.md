@@ -93,6 +93,42 @@ Created a `preprocess_message()` function that combines:
 
 **Progress:** Day 3 completed — text preprocessing.
 
-## Upcoming Work
+## Day 4: Feature Extraction using TF-IDF
 
-Day 4 will be postponed for tomarooww focus on converting cleaned text into numerical features using TF-IDF so that a Machine Learning model can process messages because pk birthday held so .
+### What I learned
+- Understanding Bag of Words (BoW).
+- Converting text messages into numerical representations.
+- Understanding Term Frequency (TF) and Inverse Document Frequency (IDF).
+- Implementing TF-IDF using Scikit-learn.
+- Understanding sparse matrices and vocabulary generation.
+
+### Practical implementation
+
+Created:
+- `notebooks/day4_tfidf.py`
+
+Applied TF-IDF to the real SMS Spam Collection dataset.
+
+**Dataset results:**
+- Total messages: 5,169
+- Maximum vocabulary features: 3,000
+- TF-IDF matrix shape: `(5169, 3000)`
+
+### Key concepts
+- Bag of Words represents text using word counts.
+- TF-IDF assigns weights based on how informative words are across documents.
+- Sparse matrices efficiently represent text data containing many zero values.
+- `max_features=3000` limits the vocabulary to at most 3,000 features.
+
+### Technologies used
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- TF-IDF Vectorizer
+
+### Day 4 Status
+Completed: Bag of Words, TF-IDF and real-world dataset feature extraction.
+
+### Next: Day 5
+Training the first machine learning model using Multinomial Naive Bayes.
