@@ -1,56 +1,43 @@
+# Day 4 - Feature Extraction (Bag of Words + TF-IDF)
 
-# Day 4 - Feature Extraction
+import numpy as np
+import pandas as pd
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+from sklearn.model_selection import train_test_split
 
-from sklearn.feature_extraction.text import CountVectorizer
-
-# Sample messages
+# ---------------------------------------------------------
+# Part 1: Bag of Words on toy messages
+# ---------------------------------------------------------
 messages = [
     "win free prize",
     "free prize now",
     "hello friend"
 ]
 
-# Create Bag of Words vectorizer
-vectorizer = CountVectorizer()
+vectorizer_bow = CountVectorizer()
+features = vectorizer_bow.fit_transform(messages)
 
-# Convert messages into numerical features
-features = vectorizer.fit_transform(messages)
-
-# Display vocabulary
 print("Vocabulary:")
-print(vectorizer.get_feature_names_out())
+print(vectorizer_bow.get_feature_names_out())
 
-# Display numerical representation
 print("\nNumerical representation:")
 print(features.toarray())
 
-# ---------- TF-IDF Experiment ----------
+# ---------------------------------------------------------
+# Part 2: TF-IDF on toy messages
+# ---------------------------------------------------------
+tfidf_toy = TfidfVectorizer()
+tfidf_features = tfidf_toy.fit_transform(messages)
 
-
-from sklearn.feature_extraction.text import TfidfVectorizer
-
-# Create TF-IDF vectorizer
-tfidf_vectorizer = TfidfVectorizer()
-
-# Convert messages into TF-IDF features
-tfidf_features = tfidf_vectorizer.fit_transform(messages)
-
-# Display vocabulary
 print("\nTF-IDF Vocabulary:")
-print(tfidf_vectorizer.get_feature_names_out())
+print(tfidf_toy.get_feature_names_out())
 
-# Display TF-IDF values
 print("\nTF-IDF Numerical Representation:")
-print(tfidf_features.toarray())
+print(np.round(tfidf_features.toarray(), 3))
 
-
-
-# Day 4 - TF-IDF on the real SMS dataset
-
-import pandas as pd
-from sklearn.feature_extraction.text import TfidfVectorizer
-
-# Load the cleaned dataset
+# ---------------------------------------------------------
+# Part 3: TF-IDF on the real SMS dataset
+# ---------------------------------------------------------
 data = pd.read_csv(
     "dataset/SMSSpamCollection.tsv",
     sep="\t",
@@ -61,31 +48,44 @@ data = pd.read_csv(
 # Remove duplicate messages
 data = data.drop_duplicates()
 
-# Separate messages and labels
 X = data["message"]
 y = data["label"]
 
-# Create TF-IDF vectorizer
-vectorizer = TfidfVectorizer(
-    max_features=3000
+# Split FIRST to avoid data leakage
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
 )
 
-# Convert text into numerical features
-X_tfidf = vectorizer.fit_transform(X)
+# Fit the vectorizer on training data only
+# (try stop_words="english" or ngram_range=(1, 2) to experiment)
+vectorizer = TfidfVectorizer(max_features=3000)
+X_train_tfidf = vectorizer.fit_transform(X_train)
+X_test_tfidf = vectorizer.transform(X_test)
 
-# Display results
+words = vectorizer.get_feature_names_out()
+
+print("\n--- Dataset info ---")
 print("Dataset shape:", data.shape)
-print("Number of messages:", len(X))
-print("Number of features:", len(vectorizer.get_feature_names_out()))
+print("Training messages:", X_train.shape[0])
+print("Test messages:", X_test.shape[0])
+print("Number of features:", len(words))
 
-print("\nTF-IDF matrix shape:")
-print(X_tfidf.shape)
+print("\nTrain TF-IDF matrix shape:", X_train_tfidf.shape)
+print("Test TF-IDF matrix shape:", X_test_tfidf.shape)
 
-print("\nFirst message:")
-print(X.iloc[0])
+# Inspect the first training message
+print("\nFirst training message:")
+print(X_train.iloc[0])
 
-print("\nFirst message numerical representation:")
-print(X_tfidf[0].toarray())
+row = X_train_tfidf[0].toarray()[0]
+nonzero = np.nonzero(row)[0]
+
+print("\nNon-zero TF-IDF terms for the first training message:")
+for i in nonzero:
+    print(f"{words[i]}: {row[i]:.4f}")
 
 print("\nFirst 20 vocabulary words:")
-print(vectorizer.get_feature_names_out()[:20])
+print(words[:20])
