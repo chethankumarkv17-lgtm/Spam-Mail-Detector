@@ -130,5 +130,34 @@ Applied TF-IDF to the real SMS Spam Collection dataset.
 ### Day 4 Status
 Completed: Bag of Words, TF-IDF and real-world dataset feature extraction.
 
-### Next: Day 5
-Training the first machine learning model using Multinomial Naive Bayes.
+## Day 5: Model Training using Multinomial Naive Bayes
+
+### What I learned
+- Split the dataset into training and testing sets using `train_test_split()`.
+- Used `stratify=y` to maintain the original class distribution.
+- Converted text messages into numerical features using TF-IDF.
+- Learned why the vectorizer must be fitted only on training data to prevent data leakage.
+- Trained a Multinomial Naive Bayes classifier using `MultinomialNB()`.
+- Generated predictions using `model.predict()`.
+- Compared actual labels with predicted labels.
+
+### Implementation
+- File: `notebooks/day5_model.py`
+- Algorithm: Multinomial Naive Bayes
+- Feature extraction: TF-IDF
+- Maximum features: 3,000
+
+### Dataset Split
+- Total cleaned messages: 5,169
+- Training messages: 4,135
+- Testing messages: 1,034
+
+### Day 5 Status
+- [x] Dataset loading and cleaning
+- [x] Training/testing split
+- [x] TF-IDF feature extraction
+- [x] Model training
+- [x] Prediction generation
+- [x] Actual vs predicted comparison
+
+**Next:** Day 6 – Model Evaluation (Accuracy, Precision, Recall, F1-score and Confusion Matrix).
