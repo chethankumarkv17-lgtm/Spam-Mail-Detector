@@ -21,7 +21,7 @@ To classify text messages as Spam or Ham using Natural Language Processing and M
 - [x] Day 3 - Text preprocessing
 - [x] Day 4 - TF-IDF feature extraction
 - [x] Day 5 - Model training
-- [ ] Day 6 - Model evaluation
+- [x] Day 6 - Model evaluation
 - [ ] Day 7 - Application development
 
 ## Day 2: Dataset Exploration and Cleaning
