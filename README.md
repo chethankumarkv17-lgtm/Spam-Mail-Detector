@@ -160,4 +160,40 @@ Completed: Bag of Words, TF-IDF and real-world dataset feature extraction.
 - [x] Prediction generation
 - [x] Actual vs predicted comparison
 
-**Next:** Day 6 – Model Evaluation (Accuracy, Precision, Recall, F1-score and Confusion Matrix).
+## Day 6: Model Evaluation
+
+### Topics Learned
+- Model evaluation and performance measurement.
+- Accuracy score to measure correct predictions.
+- Confusion Matrix to understand model predictions.
+- True Positive (TP), True Negative (TN), False Positive (FP), and False Negative (FN).
+- Precision to measure the reliability of spam predictions.
+- Recall to measure how many actual spam messages are detected.
+- F1-score to understand the balance between precision and recall.
+- Classification Report for detailed model evaluation.
+
+### Implementation
+Created `notebooks/day6_evaluation.py` using Scikit-learn.
+
+Evaluation metrics implemented:
+- `accuracy_score()`
+- `confusion_matrix()`
+- `precision_score()`
+- `recall_score()`
+- `f1_score()`
+- `classification_report()`
+
+### Model Results
+
+- Accuracy: 97.68%
+- Confusion Matrix:
+  ```
+  [[894   0]
+   [ 24 116]]
+  ```
+
+### Key Learning
+Learned how to evaluate a trained Naive Bayes spam detection model using different performance metrics and understand its classification errors.
+
+### Day 6 Status
+Completed model evaluation and performance analysis.
