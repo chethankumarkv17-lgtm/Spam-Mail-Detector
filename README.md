@@ -26,7 +26,7 @@ The project uses the SMS Spam Collection dataset and Scikit-learn to train a mac
 - [x] Day 4 - TF-IDF feature extraction
 - [x] Day 5 - Model training
 - [x] Day 6 - Model evaluation
-- [ ] Day 7 - Application development
+- [x] Day 7 - Application development
 =======
 ## Project Structure
 >>>>>>> bdbef6f (Day 7: Build spam mail detection application)
